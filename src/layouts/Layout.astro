@@ -1,0 +1,38 @@
+
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const { title = 'Teclados RGB | Tienda Gamer' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <Header />
+    <slot />
+    <Footer />
+  </body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(html),
+  :global(body) {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+    background: #090912;
+    color: white;
+    font-family: Arial, sans-serif;
+  }
+</style>

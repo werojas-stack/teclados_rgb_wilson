@@ -1,0 +1,98 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import { productos } from '../data/productos.js';
+---
+
+<Layout title="Inicio | Teclados RGB">
+  <main>
+    <section class="hero">
+      <p class="etiqueta">EL PODER ESTÁ EN TUS MANOS</p>
+      <h1>DOMINA CADA<br /><span>PARTIDA</span></h1>
+      <p>Encuentra el teclado perfecto para llevar tu experiencia gamer al siguiente nivel.</p>
+      <a href="/productos" class="boton">EXPLORAR TECLADOS</a>
+    </section>
+
+    <section class="destacados">
+      <h2>TECLADOS DESTACADOS</h2>
+      <p>Descubre nuestra colección gamer</p>
+
+      <div class="catalogo">
+        {productos.slice(0, 3).map((producto) => (
+          <article class="producto">
+            <img src={producto.imagen} alt={producto.nombre} />
+            <h3>{producto.nombre}</h3>
+            <strong>${producto.precio.toFixed(2)}</strong>
+          </article>
+        ))}
+      </div>
+
+      <a href="/productos" class="boton">VER TODOS LOS PRODUCTOS</a>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .hero {
+    text-align: center;
+    padding: 110px 20px;
+    background: radial-gradient(ellipse at center, #191936, #090912 70%);
+  }
+
+  .etiqueta {
+    color: #00e5ff;
+    letter-spacing: 4px;
+  }
+
+  h1 {
+    font-size: clamp(42px, 8vw, 75px);
+  }
+
+  h1 span {
+    color: #00e5ff;
+  }
+
+  .hero p:not(.etiqueta) {
+    color: #b8b8ca;
+  }
+
+  .boton {
+    display: inline-block;
+    margin: 20px 0;
+    padding: 15px 25px;
+    background: #00e5ff;
+    color: #090912;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+  }
+
+  .destacados {
+    text-align: center;
+    padding: 60px 8%;
+  }
+
+  .catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin: 35px 0;
+  }
+
+  .producto {
+    background: #151525;
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .producto img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .producto strong {
+    display: block;
+    color: #00e5ff;
+  }
+</style>
